@@ -44,3 +44,11 @@ python promo/render_promo.py output/gyanirman_promo_newvoice.mp4
 ```
 
 আবার রেন্ডার করতে তিনটি ক্লিপ `promo/footage/`-এ রাখতে হবে (রিপোতে নেই): `study.mp4`, `confused.mp4`, `world.mp4`। গুগল ড্রাইভের Gyanirman ফোল্ডারে এগুলোর নাম যথাক্রমে `FlowMusic_video_Video.mp4`, `361716259_1796206406394726.mp4`, `gyanirman_course_world_9x16.mp4`।
+
+## ১০টা স্কিল রিল (16:9)
+
+ভিডিও: [`output/gyanirman_10_skills.mp4`](output/gyanirman_10_skills.mp4)। কোড `skills/render_skills.py`, কম্পিউটারে তৈরি ভয়েস `skills/voice/`।
+
+```bash
+python skills/render_skills.py output/gyanirman_10_skills.mp4
+```
