@@ -8,3 +8,4 @@ for f in hindsiliguri/HindSiliguri-{Light,Regular,Bold}.ttf spacemono/SpaceMono-
   curl -sfL -o "fonts/$(basename "$f")" "$base/$f"
 done
 curl -sfL -o fonts/Inter.ttf "$base/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+curl -sfL -o fonts/BalooDa2.ttf "$base/balooda2/BalooDa2%5Bwght%5D.ttf"

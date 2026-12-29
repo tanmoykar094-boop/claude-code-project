@@ -4,3 +4,4 @@ opencv-python-headless==5.1.0.95
 pillow==13.0.0
 regex==2026.12.31
 rembg==2.0.98
+soundfile==0.14.0

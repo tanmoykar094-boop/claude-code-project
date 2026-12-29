@@ -30,3 +30,17 @@ python render.py reference.mp4 output/gyanirman_intro_reel.mp4
 ## অধিকার
 
 ছবি ও লোগো জ্ঞাননির্মাণের। ভিডিওর অডিও রেফারেন্স রিল থেকে নেওয়া, এর স্বত্ব এই প্রজেক্টের নয়।
+
+## প্রোমো রিল (২৭.৫ সেকেন্ড)
+
+ভিডিও: [`output/gyanirman_promo_28s.mp4`](output/gyanirman_promo_28s.mp4)
+
+- `promo/script.txt`: ভয়েসওভারের স্ক্রিপ্ট
+- `promo/voice/`: কম্পিউটারে তৈরি ভয়েস (sherpa-onnx, `vits-coqui-bn-custom_female` মডেল) ও প্রতিটি লাইনের সময়
+- `promo/render_promo.py`: ফ্রেম, সাবটাইটেল ও মিউজিক তৈরি করে
+
+```bash
+python promo/render_promo.py output/gyanirman_promo_28s.mp4
+```
+
+আবার রেন্ডার করতে তিনটি ক্লিপ `promo/footage/`-এ রাখতে হবে (রিপোতে নেই): `study.mp4`, `confused.mp4`, `world.mp4`। গুগল ড্রাইভের Gyanirman ফোল্ডারে এগুলোর নাম যথাক্রমে `FlowMusic_video_Video.mp4`, `361716259_1796206406394726.mp4`, `gyanirman_course_world_9x16.mp4`।
