@@ -1,13 +1,13 @@
-"""27.5 s vertical course promo: voice-over, outlined Bangla captions, footage and motion graphics.
+"""26 s vertical course promo: voice-over, outlined Bangla captions, footage and motion graphics.
 
 Run from the repository root:  python promo/render_promo.py OUT.mp4
                                python promo/render_promo.py stills 1,5,9   (times in seconds)
 """
-import json, math, os, subprocess, sys
+import math, os, subprocess, sys
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
-W, H, FPS, DUR = 1080, 1920, 30, 27.5
+W, H, FPS, DUR = 1080, 1920, 30, 26.0
 NAVY, TEAL, DEEP, GOLD = (24, 18, 108), (35, 208, 172), (6, 58, 52), (232, 184, 66)
 ORANGE, GREEN, INK, WHITE = (245, 134, 32), (66, 172, 74), (20, 22, 28), (255, 255, 255)
 PR = "promo"
@@ -23,14 +23,14 @@ def F(size, w=700):
     return f
 
 # ------------------------------------------------------------------ voice timing
-VO = json.load(open(f"{PR}/voice/best.json"))
-LEN = [VO[str(i)][0] for i in range(9)]
-START, t = [], 0.25
-for d in LEN:
-    START.append(t)
-    t += d + 0.19
-assert t < DUR - 2.0, t
+LEAD = 0.25                              # silence before the narration starts
+# (start, end) of each script line inside promo/voice/narration.wav, in seconds
+LINES = [(0.00, 1.55), (1.92, 3.90), (4.25, 6.75), (6.95, 8.76), (9.07, 12.36),
+         (12.95, 15.05), (15.12, 17.75), (18.40, 20.25), (20.56, 22.20)]
+START = [LEAD + a for a, _ in LINES]
+LEN = [b - a for a, b in LINES]
 CUT = [0] + [s - 0.12 for s in START[1:]] + [DUR]     # scene i runs CUT[i]..CUT[i+1]
+at = lambda sec: LEAD + sec                           # narration time -> video time
 
 # ------------------------------------------------------------------ helpers
 def put(base, sp, cx, cy, alpha=1.0, scale=1.0, angle=0.0):
@@ -176,8 +176,8 @@ MARK = watermark()
 # ------------------------------------------------------------------ captions
 # (voice line, fraction of the line at which the caption appears, text rows, centre y)
 CAPS = [(0, 0, ["চাকরি বা পড়াশোনা", "করছেন?"], 1330),
-        (1, 0, ["নতুন Skill শেখার"], 1360), (1, .55, ["সময় পাচ্ছেন না?"], 1360),
-        (2, 0, ["ভাবনা নেই!"], 1340), (2, .36, ["নিজের সুবিধা মতো", "শিখুন"], 1340),
+        (1, 0, ["নতুন Skill শেখার"], 1360), (1, .62, ["সময় পাচ্ছেন না?"], 1360),
+        (2, 0, ["ভাবনা নেই!"], 1340), (2, .48, ["নিজের সুবিধা মতো", "শিখুন"], 1340),
         (3, 0, ["জ্ঞাননির্মাণে,", "বাংলা ভাষাতেই"], 1500),
         (5, 0, ["Supreme Package-এ", "২৬টি কোর্স"], 1500),
         (7, 0, ["নতুন ব্যাচ শুরু হচ্ছে"], 420)]
@@ -263,14 +263,15 @@ def skill_icon(kind, col):
 ICONS = [skill_icon(k, c) for _, _, c, k in SKILLS]
 
 def s_skills(t, l):
-    L = CUT[5] - CUT[4]
-    k = min(2, int(l / (L / 3)))
-    u = prog(l - k * L / 3, 0, .28)
+    beats = [0, at(10.70) - CUT[4], at(11.50) - CUT[4]]     # digital marketing, freelancing, AI
+    k = max(j for j in range(3) if l >= beats[j])
+    since = l - beats[k]
+    u = prog(since, 0, .28)
     en, bn, col, _ = SKILLS[k]
     im = GRID.copy()
     put(im, ICONS[k], 540 + 500 * (1 - ease(u)), 860 + 10 * math.sin(l * 4), scale=.95, angle=8 * (1 - u) - 3)
     put(im, label(en, 100, col, WHITE, 8), 540, 1360, alpha=u, scale=.8 + .2 * back(u))
-    put(im, label(bn, 74, INK), 540, 1490, alpha=prog(l - k * L / 3, .1, .35))
+    put(im, label(bn, 74, INK), 540, 1490, alpha=prog(since, .1, .35))
     for j in range(3):
         ImageDraw.Draw(im).ellipse([468 + j * 56, 1640, 500 + j * 56, 1672], fill=(col if j == k else (205, 205, 200)) + (255,))
     put(im, STAR_BIG, 20, 60, angle=l * 22)
@@ -295,7 +296,7 @@ def s_perks(t, l):
     im = zoom(clip(STUDY_M, 1.0 + l), 1.16, .5, .2)
     im = Image.blend(im, Image.new("RGBA", im.size, (6, 12, 40, 255)), .5)
     for k, (txt, col) in enumerate((("লাইভ ক্লাস", (220, 62, 72)), ("কুইজ", (40, 136, 240)), ("সার্টিফিকেট", GREEN))):
-        a = .08 + k * .62
+        a = max(0, at((15.62, 16.45, 17.22)[k]) - CUT[6] - .1)   # as each word is said
         u = prog(l, a, a + .3)
         if u > 0:
             put(im, chip(txt, 104, col), 540 + 700 * (1 - ease(u)) * (-1) ** k, 780 + k * 260, alpha=u,
@@ -415,11 +416,9 @@ def soundtrack(path):
     music *= np.minimum(1, np.arange(n) / (SR * .3)) * np.clip((n - np.arange(n)) / (SR * 1.3), 0, 1)
 
     voice = np.zeros(n)
-    for i, s in enumerate(START):
-        v, sr = sf.read(f"{PR}/voice/l{i}.wav")
-        v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v)
-        v *= .85 / max(1e-6, np.abs(v).max())
-        add(voice, s, v)
+    v, sr = sf.read(f"{PR}/voice/narration.wav")
+    assert sr == SR
+    add(voice, LEAD, v * (.85 / np.abs(v).max()))
     env = np.convolve(np.abs(voice), np.ones(int(.25 * SR)) / int(.25 * SR), "same")
     duck = 1 - .65 * np.clip(env / .05, 0, 1)
     mix = voice + music * duck * .75
