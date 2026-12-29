@@ -1,0 +1,9 @@
+fonts/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+reference*.mp4
+stills.png
