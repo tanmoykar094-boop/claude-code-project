@@ -168,7 +168,7 @@ def social_row(icon, label, handle):
     d.text((180, 134), handle, font=F(size, 800, 90), fill=INK + (255,), anchor="ls")
     return im
 
-ROWS = [social_row(insta_icon(), "Instagram-এ ফলো করুন", "@gyanirman")]
+ROWS = [social_row(insta_icon(), "Instagram-এ ফলো করুন", "@Tanmoy_gyanirman")]
 if FB:
     ROWS.append(social_row(fb_icon(), "Facebook-এ ফলো করুন", FB))
 

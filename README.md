@@ -58,7 +58,7 @@ python skills/render_skills.py output/gyanirman_10_skills.mp4
 ভিডিও: [`output/gyanirman_thread_ad.mp4`](output/gyanirman_thread_ad.mp4)
 
 ```bash
-python ad/render_thread.py output/gyanirman_thread_ad.mp4 --fb "Facebook পেজের নাম"
+python ad/render_thread.py output/gyanirman_thread_ad.mp4 --fb "Tanmoy learn & earn"
 ```
 
 `promo/footage/world.mp4` লাগবে। মিউজিক কোড থেকেই তৈরি হয়।
