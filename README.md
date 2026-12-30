@@ -52,3 +52,13 @@ python promo/render_promo.py output/gyanirman_promo_newvoice.mp4
 ```bash
 python skills/render_skills.py output/gyanirman_10_skills.mp4
 ```
+
+## সুতো-স্টাইল বিজ্ঞাপন রিল (9:16)
+
+ভিডিও: [`output/gyanirman_thread_ad.mp4`](output/gyanirman_thread_ad.mp4)
+
+```bash
+python ad/render_thread.py output/gyanirman_thread_ad.mp4 --fb "Facebook পেজের নাম"
+```
+
+`promo/footage/world.mp4` লাগবে। মিউজিক কোড থেকেই তৈরি হয়।
