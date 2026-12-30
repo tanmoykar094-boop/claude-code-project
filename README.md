@@ -62,3 +62,11 @@ python ad/render_thread.py output/gyanirman_thread_ad.mp4 --fb "Tanmoy learn & e
 ```
 
 `promo/footage/world.mp4` লাগবে। মিউজিক কোড থেকেই তৈরি হয়।
+
+## কোর্স পরিচিতি রিল (২D বই-চরিত্র)
+
+ভিডিও: [`output/gyanirman_courses.mp4`](output/gyanirman_courses.mp4)
+
+```bash
+python courses/render_courses.py output/gyanirman_courses.mp4 --wa "+91 XXXXX XXXXX"   # অফার বাদ দিতে --no-offer
+```
